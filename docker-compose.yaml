@@ -89,6 +89,16 @@ services:
       SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${MYSQL_DATABASE}"
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+  
+  # 5. 【M3 新增】AI 异常检测服务
+  ai-analyzer:
+    build:
+      context: ./ai-analyzer  # 注意：这里我们用子目录作为构建上下文
+      dockerfile: Dockerfile
+    container_name: ai-analyzer
+    ports:
+      - "5000:5000"
+    # AI 服务比较独立，不需要等待 mysql/kafka
 
 volumes:
   mysql-data:
